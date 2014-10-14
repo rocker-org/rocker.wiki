@@ -27,4 +27,5 @@ Certain additional packages cannot be installed using `install.packages` due to 
 
 # Best practices in Dockerfile construction
 
-TBD
+- We largely conform to [Docker's recommendations](https://docs.docker.com/articles/dockerfile_best-practices/) in writing Dockerfiles, which is a good place to start.  
+- Details TBD
