@@ -10,8 +10,10 @@ Images are built based on the latest [Debian](http://www.debian.org) distributio
 
 ## Use-Case Images
 
-- `hadleyverse` Extends `rstudio`, provides rmarkdown, knitr, pandoc, and latex tools for authoring papers and presentations in the RStudio environment.  Also provides popular packages by Hadley Wickham such as ggplot2, dplyr, tidyr, devtools, httr, and others.
-- `ropensci` Extends `hadleyverse`, provides all packages from the [rOpenSci Project](http://ropensci.org) that have been released to CRAN.
+- [hadleyverse](https://github.com/rocker-org/hadleyverse) Extends `rstudio`, provides rmarkdown, knitr, pandoc, and latex tools for authoring papers and presentations in the RStudio environment.  Also provides popular packages by Hadley Wickham such as ggplot2, dplyr, tidyr, devtools, httr, and others.
+- [ropensci](https://github.com/rocker-org/ropensci) Extends `hadleyverse`, provides all packages from the [rOpenSci Project](http://ropensci.org) that have been released to CRAN.
+- [rocker-versioned](https://github.com/rocker-org/rocker-versioned) is an early-stage effort to provide Docker images corresponding to previous releases of R. 
+
 
 ## Why not Ubuntu & Debian flavors?
 
