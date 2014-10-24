@@ -1,4 +1,3 @@
-
 ## Getting started:
 
 Install the Docker software [as indicated for your platform](https://docs.docker.com/installation).  Note that for Mac or Windows users, this works by creating a small virtual machine called `boot2docker`.  These users will have to launch `boot2docker` first and enter the docker commands in shown in the resulting window.  Linux users (on either local or remote/cloud platforms) can simply enter these commands into a terminal once `docker` is installed.  
@@ -31,7 +30,7 @@ That will take a while to download the image the first time you run it.  (Note: 
 - username: rstudio
 - password: rstudio
 
-and you should be good to go.  
+and you should be good to go. If you are using `boot2docker` and you get a connection error at this point, you can get around that by forcing a port open when starting `boot2docker` with the command `boot2docker ssh -L 8787:localhost:8787 ` followed by `sudo docker run -d -p 8787:8787 rocker/rstudio` and then refreshing your browser at `http://localhost:8787`.
 
 ## Custom use
 
