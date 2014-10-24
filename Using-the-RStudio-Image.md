@@ -1,6 +1,6 @@
 ## Getting started:
 
-Install the Docker software [as indicated for your platform](https://docs.docker.com/installation).  Note that for Mac or Windows users, this works by creating a small virtual machine called `boot2docker`.  These users will have to launch `boot2docker` first and enter the docker commands in shown in the resulting window.  Linux users (on either local or remote/cloud platforms) can simply enter these commands into a terminal once `docker` is installed.  
+Install the Docker software [as indicated for your platform](https://docs.docker.com/installation).  Note that for Mac or Windows users, this works by creating a small virtual machine called [`boot2docker`](http://boot2docker.io/).  These users will have to launch `boot2docker` first and enter the docker commands in shown in the resulting window.  Linux users (on either local or remote/cloud platforms) can simply enter these commands into a terminal once `docker` is installed.  
 
 
 _Note: RStudio requires docker version `>= 1.2`_  Some Linux repositories may have only older versions available. Fresh installs for Mac/Windows following the instructions above should be fine.  
