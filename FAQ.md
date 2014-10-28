@@ -1,3 +1,7 @@
+## I see RStudio using `http` instead of `https`. Is my password being transferred in plain text?
+
+Nope.  RStudio encrypts your credentials ([using a JavaScript RSA implementation](https://support.rstudio.com/hc/communities/public/questions/200665763-Rstudio-server-https-login?locale=en-us)) It is possible to run RStudio server behind a proxy or over ssh tunnel instead (e.g. with all other ports behind a firewall) for additional security; see the RStudio documentation.
+
 ## Why not Ubuntu & Debian flavors?
 
 We started out by providing both Ubuntu and Debian versions of each of the Docker images. After further testing, we decided this was unnecessary and would simplify things by providing only Debian-based images.
