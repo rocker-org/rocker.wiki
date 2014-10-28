@@ -15,12 +15,6 @@ Images are built based on the latest [Debian](http://www.debian.org) distributio
 - [rocker-versioned](https://github.com/rocker-org/rocker-versioned) is an early-stage effort to provide Docker images corresponding to previous releases of R. 
 
 
-## Why not Ubuntu & Debian flavors?
-
-If you are just running the images as-is (rather than using them as a base for your own Dockerfiles), there are very few differences between the Ubuntu and Debian images.  The Debian images tend to be smaller, particularly for the simplest images like r-base or rstudio.  Focusing on just Debian makes our work a little easier and puts less stress on the build infrastructure.
-
-Docker excels at modular reuse.  If you intend to build upon these Dockerfiles, we suggest you choose the flavor that matches any other configuration scripts you might want to (re)use in building your extension -- for instance, if you already have your project running on a Debian machine, that makes the most sense.  Conversely, if you've written a .travis.yml for your project, the configuration is likely to match the Ubuntu images most closely as Travis runs on Ubuntu.  Many scripts will run equally well on either flavor.  
-
 ### Installing binaries
 
 Certain additional packages cannot be installed using `install.packages` due to existing dependencies.  We recommend using the pre-packages distribution binaries in this case.  
