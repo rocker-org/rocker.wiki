@@ -12,7 +12,7 @@ Before we begin, Mac/Windows users should first take note of the ip address assi
 boot2docker ip
 ```
 
-which should return an ip address (probably `http://92.168.59.103`, but that can change) which we'll need later. Linux users can just use `http://localhost` or the IP address of their remote server.  
+which should return an ip address (probably `http://192.168.59.103`, but that can change) which we'll need later. Linux users can just use `http://localhost` or the IP address of their remote server.  
 
 
 ## Running RStudio Server ##
