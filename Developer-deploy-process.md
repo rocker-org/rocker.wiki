@@ -1,6 +1,6 @@
 _This page is of primary interest to contributors to the Rocker project_
 
-Docker images are automatically built on the [Docker Hub] using the Dockerfiles found here on Github.  The deployment chain is as follows: 
+Docker images are automatically built on the [Docker Hub](https://hub.docker.com/) using the Dockerfiles found here on Github.  The deployment chain is as follows: 
 
 1. Regular commits are made to the sandbox branch on [rocker].  Please make pull requests against the sandbox branch.
 2. Periodically, sandbox is merged into master branch on [rocker].  This automatically triggers a build of [rocker/r-base] image on the Docker Hub.  
