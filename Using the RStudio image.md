@@ -33,13 +33,13 @@ and you should be able to work with RStudio in your browser in much the same way
 
 ## Folder sharing
 
-To share files and folders between your `docker` image and your host OS you can use the `-v` option (currently  Linux only). This acts much like running `RStudio` in the working directory.  This example uses your local username so that RStudio won't change the ownership of any of your files.  
+To share files and folders between your `docker` image and your host OS you can use the `-v` option (currently  Linux and Mac only). This acts much like running `RStudio` in the working directory.  This example uses your local username so that RStudio won't change the ownership of any of your files.  
 
 ```bash
 docker run -d -p 8787:8787 -v $(pwd):/home/$USER/$(basename "$PWD") -e USER=$USER rocker/rstudio
 ```
 
-To share folders and files between `docker` and Windows or Mac hosts, follow the detailed instructions [here](https://github.com/boot2docker/boot2docker#folder-sharing). 
+To share folders and files between `docker` and Windows hosts, follow the detailed instructions [here](https://github.com/boot2docker/boot2docker#folder-sharing). 
 
 ## Custom use
 
