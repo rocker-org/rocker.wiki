@@ -2,7 +2,7 @@ Great to have you here. Here are a few ways you can help make this project bette
 
 ## Team members
 
-`rocker` is a project led by Dirk Eddelbuettel and Carl Boettiger. You can contact them by [posting an issue here](https://github.com/rocker-org/rocker/issues) or via twitter at @eddelbuettel and @cboettig 
+`rocker` is a project led by Dirk Eddelbuettel and Carl Boettiger. You can contact them by [posting an issue here](https://github.com/rocker-org/rocker/issues), by email at rocker-maintainers@eddelbuettel.com or via twitter at @eddelbuettel and @cboettig 
 
 ## Learn
 
