@@ -6,11 +6,15 @@ Great to have you here. Here are a few ways you can help make this project bette
 
 ## Learn
 
-This [wiki](https://github.com/rocker-org/rocker/wiki/) is the primary source of information for the repository. Brief notes on this project have appeared elsewhere at
+This [wiki](https://github.com/rocker-org/rocker/wiki/) is the primary source of information for the repository. 
+
+Brief notes on this project have appeared elsewhere at
 
 * http://ropensci.org/blog/2014/10/23/introducing-rocker/
 * http://dirk.eddelbuettel.com/blog/2014/10/23#introducing_rocker 
 * Carl's blog has a set of posts on docker that lead up to the creation of this project: http://www.carlboettiger.info/tags.html#docker  
+
+A detailed manuscript by Carl titled 'An introduction to Docker for reproducible research, with examples from the R environment' is available on [arXiv](http://arxiv.org/abs/1410.0846).
 
 ## Bug reports
 
