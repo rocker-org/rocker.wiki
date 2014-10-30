@@ -1,3 +1,5 @@
+_This page is of primary interest to rocker developers and contributors. Users should always be able to pull the latest version of any image from the Docker Hub._
+
 Docker images are automatically built on the [Docker Hub](https://hub.docker.com/) using the Dockerfiles found here on Github.  The deployment chain is as follows: 
 
 ## Build chain
