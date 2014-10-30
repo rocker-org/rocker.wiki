@@ -31,18 +31,22 @@ That will take a while to download the image the first time you run it.  Linux u
 
 and you should be able to work with RStudio in your browser in much the same way as you would on your desktop.
 
+## Folder sharing
+
+To share files and folders between your `docker` image and your host OS you can use the `-v` option (currently  Linux only). This acts much like running `RStudio` in the working directory.  This example uses your local username so that RStudio won't change the ownership of any of your files.  
+
+```bash
+docker run -d -p 8787:8787 -v $(pwd):/home/$USER/$(basename "$PWD") -e USER=$USER rocker/rstudio
+```
+
+To share folders and files between `docker` and Windows or Mac hosts, follow the detailed instructions [here](https://github.com/boot2docker/boot2docker#folder-sharing). 
+
 ## Custom use
 
 - To customize the username and password: (important for publicly hosted/cloud instances)
 
 ```bash
 docker run -d -p 8787:8787 -e USER=<username> -e PASSWORD=<password> rocker/rstudio
-```
-
-- To link the docker container to a local folder (directory) using the `-v` option (Linux only, to share folders on Windows/Mac systems, follow the instructions [here](https://github.com/boot2docker/boot2docker)). This acts much like running `RStudio` in the working directory.  This example uses your local username so that RStudio won't change the ownership of any of your files.  
-
-```bash
-docker run -d -p 8787:8787 -v $(pwd):/home/$USER/$(basename "$PWD") -e USER=$USER rocker/rstudio
 ```
 
 - Launch an R terminal session instead of using RStudio.  While not strictly necessary, we recommend always running interactive sessions with `--user docker` to avoid working as root.  This is primarily a concern if you are linking local volumes (see below).
