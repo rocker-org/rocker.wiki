@@ -1,6 +1,6 @@
 ## Getting started ##
 
-The hadleyverse and ropensci images build on the rstudio image, so all three images can enable you to use RStudio in your browser via `docker`. Here we outline how to use the rstudio image, but these instructions will also apply to the hadleyverse and ropensci images, just replace `rocker/rstudio` with `rocker/hadleyverse` in the examples below.
+The hadleyverse and ropensci images build on the rstudio image, so all three images enable you to use RStudio in your browser via `docker`. Here we outline how to use the rstudio image, but these instructions will also apply to the hadleyverse and ropensci images, just replace `rocker/rstudio` with `rocker/hadleyverse` in the examples below.
 
 Install the most current version of `docker` software [as indicated for your platform](https://docs.docker.com/installation).  Mac or Windows users will need to download and install [`boot2docker`](http://boot2docker.io/), which create a small virtual machine called `boot2docker`.  These users will have to launch `boot2docker` first (eg. from a desktop shortcut) and then enter `docker` commands in shown in the resulting window.  Linux users (on either local or remote/cloud platforms) can simply enter these commands into a terminal once `docker` is installed.  
 
