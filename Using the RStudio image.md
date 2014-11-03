@@ -75,6 +75,25 @@ docker run --rm -it --user docker rocker/rstudio /usr/bin/R
 docker run --rm -it --user docker rocker/rstudio /bin/bash
 ```
 
+
+## Multiple users
+
+Once your RStudio-server instance is up and running on a publicly accessible web server, you may want to allow other users (such as collaborators or students) to access the same instance as well.  The default configuration declares only a single user. Assuming that your container is already up and running with Docker version `>= 1.3`, you can use the following command to log into the running container:
+
+```
+docker exec -it <container-id> bash
+```
+
+where `<container-id>` is the container name or id assigned to your running RStudio instance (see `docker ps`).  We can now do the usual linux root administration steps to add new users and passwords, e.g. run:
+
+```
+adduser <username>
+```
+
+to interactively create each new user and password (adding user contact details in the prompt is optional).  You can then exit the prompt (type `exit`); your RStudio container is still running and now has the new users added.  
+
+**Note**: you should not link any shared volumes to the host on a container in which you are configuring multiple users.
+
 ## Troubleshooting
 
 Using docker via `boot2docker` can be a slightly less smooth experience than using docker on Linux. General strategies for making it work include:
@@ -82,3 +101,5 @@ Using docker via `boot2docker` can be a slightly less smooth experience than usi
 * Downgrading your version of [Oracle VirtualBox](https://www.virtualbox.org/wiki/Download_Old_Builds_4_3) to an earlier version. We've had success with VirtualBox 4.3.12 with `boot2docker` 1.3.0 on Windows 7. 
 * If `boot2docker` is running ok but you get a connection error when trying to access RStudio in your browser, try quitting `boot2docker`, opening a regular terminal window and running `boot2docker ssh -L 8787:localhost:8787` to force a port open, then run `sudo docker run -d -p 8787:8787 rocker/rstudio` and then point your browser to `http://localhost:8787`
 * If none of that helps, [ask a question](https://github.com/rocker-org/rocker/issues) to the maintainers of this repository or on [StackOverflow](http://stackoverflow.com/questions/tagged/boot2docker)
+
+
