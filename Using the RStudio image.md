@@ -33,7 +33,7 @@ and you should be able to work with RStudio in your browser in much the same way
 
 ## Folder sharing
 
-To share files and folders between your `docker` image and your host OS you can use the `-v` option. This acts much like running `RStudio` in the working directory. More detailed instructions on running docker with folder sharing can be found [on this wiki page](https://github.com/rocker-org/rocker/wiki/Shared-files-with-host-machine)
+To share files and folders between your `docker` image and your host OS you can use the `-v` option. This acts much like running `RStudio` in the working directory. More detailed instructions on running docker with folder sharing can be found [on this wiki page](https://github.com/rocker-org/rocker/wiki/Shared-files-with-host-machine).
 
 ## Custom use
 
