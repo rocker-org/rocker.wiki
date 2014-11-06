@@ -12,7 +12,13 @@ _Still need to test if this requires any special handling of permissions_.
 
 ## Windows ##
 
-boot2docker provides 2 current workarounds for sharing directories on Windows, though more native sharing might follow.  See [#folder-sharing](https://github.com/boot2docker/boot2docker#folder-sharing) _Still need to test if this requires any special handling of permissions_
+boot2docker provides two current workarounds for sharing directories on Windows, though more native sharing might follow.  The official instructions are here [#folder-sharing](https://github.com/boot2docker/boot2docker#folder-sharing) and are more complicated than using the `-v` flag, which you can do like so:
+
+```bash
+docker run -d -p 8787:8787 -v /c/Users/foobar:/home/rstudio/foobar rocker/rstudio
+```
+
+In this case, `/c/Users/foobar` corresponds to an existing folder on your computer at `C:/Users/foobar`, and `foobar` can be anything. With this method you can read and write files both ways between Windows and RStudio. 
 
 ## Linux ##
 
