@@ -33,27 +33,7 @@ and you should be able to work with RStudio in your browser in much the same way
 
 ## Folder sharing
 
-To share files and folders between your `docker` image and your host OS you can use the `-v` option (currently  Linux and Mac only). This acts much like running `RStudio` in the working directory.  This example uses your local username so that RStudio won't change the ownership of any of your files.  
-
-```bash
-docker run -d -p 8787:8787 -v $(pwd):/home/$USER/$(basename "$PWD") -e USER=$USER rocker/rstudio
-```
-
-To share folders and files between `docker` and Windows hosts, follow the [detailed instructions](https://github.com/boot2docker/boot2docker#folder-sharing), summarised here for convenience: 
-
-```bash
-# Make a volume container called 'my_data' (only need to do this once)
-docker run -v /data --name my-data busybox true
-# Share it using Samba (Windows file sharing)
-docker run --rm -v /usr/local/bin/docker:/docker -v /var/run/docker.sock:/docker.sock svendowideit/samba my-data
-# then find out the IP address of your Boot2Docker host (using a regular terminal)
-boot2docker ip
-```
-That command will probably return `192.168.59.103`. Now connect to the shared folder using Windows File Explorer and paste this into the address bar: `\\192.168.59.103\data` and press enter. Then you can drag and drop or copy and paste files into the shared folder. To use this shared folder with a docker container, you need to start the container like this, including `-it --volumes-from my-data` in the command:
-
-`docker run -itdp 8787:8787 --volumes-from my-data rocker/rstudio`
-
-After this, when you go to http://192.168.59.103:8787 and log into RStudio you'll be able to access the `data` folder at `/data`
+To share files and folders between your `docker` image and your host OS you can use the `-v` option. This acts much like running `RStudio` in the working directory. More detailed instructions on running docker with folder sharing can be found [on this wiki page](https://github.com/rocker-org/rocker/wiki/Shared-files-with-host-machine)
 
 ## Custom use
 
@@ -74,7 +54,6 @@ docker run --rm -it --user docker rocker/rstudio /usr/bin/R
 ```bash
 docker run --rm -it --user docker rocker/rstudio /bin/bash
 ```
-
 
 ## Multiple users
 
