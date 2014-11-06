@@ -12,7 +12,7 @@ _Still need to test if this requires any special handling of permissions_.
 
 ## Windows ##
 
-boot2docker provides two current workarounds for sharing directories on Windows, though more native sharing might follow.  The official instructions are here [#folder-sharing](https://github.com/boot2docker/boot2docker#folder-sharing) and are more complicated than using the `-v` flag, which you can do like so:
+boot2docker provides two current workarounds for sharing directories on Windows, though more native sharing might follow.  The official instructions are [here](https://github.com/boot2docker/boot2docker#folder-sharing) but are more complicated than our preferred method of using the `-v` flag, which you can do like so:
 
 ```bash
 docker run -d -p 8787:8787 -v /c/Users/foobar:/home/rstudio/foobar rocker/rstudio
