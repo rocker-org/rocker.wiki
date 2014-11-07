@@ -18,7 +18,7 @@ boot2docker provides two current workarounds for sharing directories on Windows,
 docker run -d -p 8787:8787 -v /c/Users/foobar:/home/rstudio/foobar rocker/rstudio
 ```
 
-In this case, `/c/Users/foobar` corresponds to an existing folder on your computer at `C:/Users/foobar`, and `foobar` can be anything. With this method you can read and write files both ways between Windows and RStudio. 
+In this case, `/c/Users/foobar` corresponds to an existing folder on your computer at `C:/Users/foobar`, and `foobar` can be anything. You can now connect to RStudio at http://192.168.59.103:8787 and log in with rstudio/rstusio. With this `-v` method you can read and write files both ways between Windows and RStudio. 
 
 ## Linux ##
 
