@@ -1,4 +1,4 @@
-Sharing files, volumes / directories / folders with the host machine.
+This page gives instructions for sharing files/volumes/directories/folders between the docker container and the host machine.
 
 ## Mac ##
 
