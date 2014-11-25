@@ -73,6 +73,17 @@ to interactively create each new user and password (adding user contact details 
 
 **Note**: you should not link any shared volumes to the host on a container in which you are configuring multiple users.
 
+## Dependencies external to the R system
+
+Many R packages have dependencies external to R, for example `GSL`, `GDAL, `JAGS` and so on. To install these on a running rocker container you need to go to the docker command line and type the following:
+
+```
+docker ps # find the ID of the running container you want to add a package to
+docker exec -it <container-id> bash # a docker command to start a bash shell in your container
+apt-get install libgsl0-dev # install the package, in this case GSL
+```
+The `apt-get install` line is a Debian command, and if you want to install library `foo`, the thing to install usually takes the form `libfoo-dev`.
+
 ## Troubleshooting
 
 Using docker via `boot2docker` can be a slightly less smooth experience than using docker on Linux. General strategies for making it work include:
