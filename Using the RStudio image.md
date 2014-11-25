@@ -75,7 +75,7 @@ to interactively create each new user and password (adding user contact details 
 
 ## Dependencies external to the R system
 
-Many R packages have dependencies external to R, for example `GSL`, `GDAL, `JAGS` and so on. To install these on a running rocker container you need to go to the docker command line and type the following:
+Many R packages have dependencies external to R, for example `GSL`, `GDAL`, `JAGS` and so on. To install these on a running rocker container you need to go to the docker command line and type the following:
 
 ```
 docker ps # find the ID of the running container you want to add a package to
