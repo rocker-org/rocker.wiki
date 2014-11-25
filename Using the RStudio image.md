@@ -55,6 +55,18 @@ docker run --rm -it --user docker rocker/rstudio /usr/bin/R
 docker run --rm -it --user docker rocker/rstudio /bin/bash
 ```
 
+## Enable root ## 
+
+By default, the RStudio user does not have access to root, such that users cannot install binary libraries with `apt-get` without first entering the container (see `docker exec` as described below). To enable root from within RStudio, launch the container with the flag `-e ROOT=TRUE`, e.g.
+
+    docker run -d -p 8787:8787 -e ROOT=TRUE rocker/rstudio
+
+You can now open a shell from RStudio (see the "Tools" menu), or directly from the R console using `system()`, e.g.
+
+    system("sudo apt-get install -y libgsl0-dev")
+
+(Note that the `system()` commands are non-interactive, hence the `-y` flag to accept the install.)
+
 ## Multiple users
 
 Once your RStudio-server instance is up and running on a publicly accessible web server, you may want to allow other users (such as collaborators or students) to access the same instance as well.  The default configuration declares only a single user. Assuming that your container is already up and running with Docker version `>= 1.3`, you can use the following command to log into the running container:
