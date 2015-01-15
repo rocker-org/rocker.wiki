@@ -26,7 +26,7 @@ As docker runs natively on Linux, you can always link any volume to the containe
 
 ### Avoiding permission changes when sharing volumes ###
 
-By default, our docker containers run as the root user. Files created or modified by the container will thus become owned by the root user, even after quitting the container.  To avoid this problem, it is necessary to run the container using a non-root user. 
+By default, our docker containers run as the root user. (See [managing users in docker](https://github.com/rocker-org/rocker/wiki/managing-users-in-docker) for details.) Files created or modified by the container will thus become owned by the root user, even after quitting the container.  To avoid this problem, it is necessary to run the container using a non-root user. 
 
 RStudio-server logins require a non-root user whether or not the container is sharing any volumes with the host.  A default user is created automatically when these containers are run with the default command.  When sharing volumes with the host, it may be necessary to make sure that the UID of the user created (whether the it is the default user, `rstudio` or a custom username) matches the UID of the host user (the username is irrelevant, only the UID must match).  If your host machine has only one non-root user, chances are this is already fine, though you can still set the UID explicitly as described below.  
 
@@ -50,6 +50,8 @@ docker run --rm -it --user docker -v $(pwd):/home/docker/foo -w /home/docker/foo
 ```
 
 note this command links the current working directory to `/home/docker/foo` on the container, where our user `docker` can write to, and also sets this as the working directory for the container.  This is analogous to just running R in the working directory.  
+
+
 
 The only limitation is that the interactive method doesn't handle alternate UIDs. If the user running docker has a different UID, they have to do this more manually. Run a terminal in docker (using rstudio image or above):
 
