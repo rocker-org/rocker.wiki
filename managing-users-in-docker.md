@@ -1,9 +1,9 @@
-_By default, all rocker images run as the root user_
+_By default, all rocker images run as the root user._
 
 Justification: This makes them easy to use as base images for other Dockerfiles. Most (all official?) base images leave the default user as root. Someone who uses `FROM r-base` doesn't need to switch back and forth to the root user with a USER root (switching back and forth adds extra layers and is against the current [best practices](https://docs.docker.com/articles/dockerfile_best-practices/) advised by Docker, as is using `sudo` in Dockerfiles). This is also the most sensible default for running the RStudio images (see below).
 
 
-However, all rocker images also define a non-root user which can be switched on at run time using the `--user` flag to `docker run`.  For historical reasons, this user is `docker` in [r-base](http://registry.hub.docker.com/_/r-base) and [rocker/r-devel](http://hub.docker.com/u/rocker/r-devel) but `rstudio` in [rocker/rstudio](http://hub.docker.com/u/rocker/rstudio) and the images that build on it ([rocker/hadleyverse](http://hub.docker.com/u/rocker/hadleyverse), [rocker/ropensci](http://hub.docker.com/u/rocker/ropensci)), hence:
+However, all rocker images also define a non-root user which can be switched on at run time using the `--user` flag to `docker run`.  In a production environment you may consider to run rocker with a non-root user for more security. For historical reasons, this user is `docker` in [r-base](http://registry.hub.docker.com/_/r-base) and [rocker/r-devel](http://hub.docker.com/u/rocker/r-devel) but `rstudio` in [rocker/rstudio](http://hub.docker.com/u/rocker/rstudio) and the images that build on it ([rocker/hadleyverse](http://hub.docker.com/u/rocker/hadleyverse), [rocker/ropensci](http://hub.docker.com/u/rocker/ropensci)), hence:
 
 ```
 docker run --user docker -ti r-base R
@@ -21,7 +21,7 @@ Or for simplicity, one can specify the user's UID instead.  Regardless of the na
 docker run --user 1000 -ti r-base R
 docker run --user 1000 -ti rocker/rstudio R
 ```
-
+When running rocker with a non-root user the `docker` user is still able to install packages. The user `docker` is member of the group `staff` and could write to `/usr/local/lib/R/site-library`.
 
 _When using RStudio, the container should always be run as root (e.g. without specifying a `--user`)._
 
