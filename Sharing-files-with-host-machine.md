@@ -35,7 +35,7 @@ Anyone running our containers as a non-root user can link a directory, including
 If the host machine user has a UID other than 1000 (or 0, for root), the user should specify their UID when running docker, e.g.
 
 ```
-docker run -d -P -v $(pwd)/home/$USER/foo \
+docker run -d -P -v $(pwd):/home/$USER/foo \
 -e USER=$USER  -e USERID = $UID rocker/rstudio
 ```
 
