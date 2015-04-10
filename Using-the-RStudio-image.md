@@ -105,6 +105,3 @@ Using docker via `boot2docker` can be a slightly less smooth experience than usi
 * If none of that helps, [ask a question](https://github.com/rocker-org/rocker/issues) to the maintainers of this repository or on [StackOverflow](http://stackoverflow.com/questions/tagged/boot2docker)
 
 
-## Why no RStudio Desktop?
-
-Running GUI applications in Docker [might work](http://fabiorehm.com/blog/2014/09/11/running-gui-apps-with-docker/) on a Linux system, but is almost certainly going to become a nightmare on Windows or OS X systems. Feature-wise, desktop and server versions are virtually identical (except for a few keyboard shortcuts). RStudio server allows only one active R project at any time, consider adding more users or running several containers if you need to simultaneously work on multiple R projects. See also [#118](https://github.com/rocker-org/rocker/issues/118) for a discussion.
