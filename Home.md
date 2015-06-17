@@ -14,12 +14,20 @@ Images are built based on the latest [Debian](http://www.debian.org) distributio
 - [ropensci](https://github.com/rocker-org/ropensci) Extends `hadleyverse`, provides all packages from the [rOpenSci Project](http://ropensci.org) that have been released to CRAN.
 - [rocker-versioned](https://github.com/rocker-org/rocker-versioned) is an early-stage effort to provide Docker images corresponding to previous releases of R. 
 
-
 ### Installing binaries
 
 Certain additional packages cannot be installed using `install.packages` due to existing dependencies.  We recommend using the pre-packages distribution binaries in this case.  
 
 - The Debian-based `hadleyverse` also provides the [debian-r.debian.net]() repository for installing R binaries. This includes more and more recent binaries for CRAN packages than are available in standard Debian repositories, but is not completely comprehensive.  
+
+## Community Images
+
+These images are maintained outside of *rocker-org*:
+
+- `r-java` ([GitHub](https://github.com/cardcorp/card-rocker/tree/master/r-java), [DockerHub](https://registry.hub.docker.com/u/cardcorp/r-java)) Extends `r-base` by Java 8 and `rJava`.
+- `r-pandoc` ([GitHub](https://github.com/cardcorp/card-rocker/tree/master/r-pandoc), [DockerHub](https://registry.hub.docker.com/u/cardcorp/r-pandoc)) Extends `r-base` by `pandoc` 1.3.1 from the RStudio-compiled binaries and the `knitr` and `pander` R packages.
+- `r-ssh` ([GitHub](https://github.com/cardcorp/card-rocker/tree/master/r-ssh), [DockerHub](https://registry.hub.docker.com/u/cardcorp/r-ssh)) Extends `r-base` by an SSH client and the ability to mount SSH keys from the host with the right permissions.
+
 
 # Best practices in Dockerfile construction
 
