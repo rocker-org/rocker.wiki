@@ -18,7 +18,19 @@ boot2docker provides two current workarounds for sharing directories on Windows,
 docker run -d -p 8787:8787 -v /c/Users/foobar:/home/rstudio/foobar rocker/rstudio
 ```
 
-In this case, `/c/Users/foobar` corresponds to an existing folder on your computer at `C:/Users/foobar`, and `foobar` can be anything. You can now connect to RStudio at http://192.168.59.103:8787 and log in with rstudio/rstusio. With this `-v` method you can read and write files both ways between Windows and RStudio. 
+In this case, `/c/Users/foobar` corresponds to an existing folder on your computer at `C:/Users/foobar`, and `foobar` can be anything. You can now connect to RStudio at http://192.168.59.103:8787 and log in with rstudio/rstusio. With this `-v` method you can read and write files both ways between Windows and RStudio.
+
+The above approach may not always work, as described in [this bug report](https://github.com/boot2docker/boot2docker/issues/846). The workaround is to either use a double slash or $(pwd):
+
+```bash
+docker run -d -p 8787:8787 -v //c/Users/foobar:/home/rstudio/foobar rocker/rstudio
+```
+
+or
+
+```bash
+docker run -d -p 8787:8787 -v /$(pwd):/home/rstudio/foobar rocker/rstudio
+```
 
 ## Linux ##
 
