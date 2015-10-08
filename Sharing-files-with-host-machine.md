@@ -68,7 +68,7 @@ note this command links the current working directory to `/home/docker/foo` on t
 The only limitation is that the interactive method doesn't handle alternate UIDs. If the user running docker has a different UID, they have to do this more manually. Run a terminal in docker (using rstudio image or above):
 
 ```
-docker run --rm -it -v $(pwd)/home/$USER/foo \
+docker run --rm -it -v $(pwd):/home/$USER/foo \
 -e USER=$USER  -e USERID=$UID rocker/rstudio bash
 ```
 
