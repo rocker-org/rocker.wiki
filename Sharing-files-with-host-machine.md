@@ -48,7 +48,7 @@ If the host machine user has a UID other than 1000 (or 0, for root), the user sh
 
 ```
 docker run -d -P -v $(pwd):/home/$USER/foo \
--e USER=$USER  -e USERID = $UID rocker/rstudio
+-e USER=$USER  -e USERID=$UID rocker/rstudio
 ```
 
 to avoid changing the permissions in the linked volume on the host.  This is designed for `rstudio`-based logins and runs only when the container is executed without a default command.  
