@@ -4,15 +4,28 @@ Here we outline how to use the rstudio image,  which enables you to use [RStudio
 
 Install the most current version of `docker` software [as indicated for your platform](https://docs.docker.com/installation).  Mac or Windows users will need to download and install [The Docker Toolbox](https://www.docker.com/docker-toolbox), which creates a small virtual machine called. These users will have to launch a terminal first (eg. from a desktop shortcut) and then enter `docker` commands in shown in the resulting window.  Linux users (on either local or remote/cloud platforms) can simply enter these commands into a terminal once `docker` is installed.  
 
-_Note: RStudio requires docker version `>= 1.2`_  Some Linux repositories may have only older versions available, to ensure you get the latest version run `curl -sSL https://get.docker.com/ubuntu/ | sudo sh`. Fresh installs of `boot2docker` on Mac/Windows following the instructions above should be fine.  
+_Note: RStudio requires docker version `>= 1.2`_  Some Linux repositories may have only older versions available, to ensure you get the latest version run `curl -sSL https://get.docker.com/ubuntu/ | sudo sh`. Fresh installs of the Docker Toolkit on Mac/Windows following the instructions above should be fine.  
 
-Before we begin, Mac/Windows users should first take note of the ip address assigned by `boot2docker`.  To find this address, open a regular terminal window (not the `boot2docker` window) and run the command:
+Before we begin, Mac/Windows users should first take note of the ip address assigned by `docker-machine`, the VM manager in the Docker Toolkit.  To find this address, open a regular terminal window and run the command:
 
 ```bash
-boot2docker ip
+docker-machine ls
 ```
 
-which should return an ip address (probably `http://192.168.59.103`, but that can change). Keep this window open or make a note of the ip address because we'll need it later. Linux users can just use `http://localhost` or the IP address of their remote server.  
+which will show the VMs currently running on your machine, perhaps looking something like:
+
+```bash
+NAME      ACTIVE   DRIVER       STATE     URL                         SWARM   ERRORS
+default   -        virtualbox   Running   tcp://192.168.99.100:2376 
+```
+
+then do
+
+```bash
+docker-machine ip default
+```
+
+which should return an ip address. Keep this window open or make a note of the ip address because we'll need it later. Linux users can just use `http://localhost` or the IP address of their remote server.  
 
 ## Running RStudio Server ##
 
