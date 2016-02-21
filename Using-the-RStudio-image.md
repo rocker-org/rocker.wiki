@@ -56,16 +56,16 @@ To share files and folders between your `docker` image and your host OS you can 
 docker run -d -p 8787:8787 -e USER=<username> -e PASSWORD=<password> rocker/rstudio
 ```
 
-- Launch an R terminal session instead of using RStudio.  While not strictly necessary, we recommend always running interactive sessions with `--user docker` to avoid working as root.  This is primarily a concern if you are linking local volumes (see below).
+- Launch an R terminal session instead of using RStudio.  While not strictly necessary, we recommend always running interactive sessions with `--user rstudio` to avoid working as root.  This is primarily a concern if you are linking local volumes (see below).
 
 ```bash
-docker run --rm -it --user docker rocker/rstudio /usr/bin/R
+docker run --rm -it --user rstudio rocker/rstudio /usr/bin/R
 ```
 
 - You can also launch a plain bash session
 
 ```bash
-docker run --rm -it --user docker rocker/rstudio /bin/bash
+docker run --rm -it --user rstudio rocker/rstudio /bin/bash
 ```
 
 ## Enable root 
