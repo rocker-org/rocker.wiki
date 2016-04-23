@@ -2,7 +2,7 @@ Great to have you here. Here are a few ways you can help make this project bette
 
 ## Team members
 
-`rocker` is a project led by Dirk Eddelbuettel and Carl Boettiger. You can contact them by [posting an issue here](https://github.com/rocker-org/rocker/issues), by email at rocker-maintainers@eddelbuettel.com or via twitter at @eddelbuettel and @cboettig 
+`rocker` is a project led by Dirk Eddelbuettel and Carl Boettiger. You can contact them by [posting an issue here](https://github.com/rocker-org/rocker/issues), or by email at rocker-maintainers@eddelbuettel.com. Yelling at @eddelbuettel and @cboettig on Twitter is discouraged.
 
 ## Learn
 
@@ -13,7 +13,7 @@ Brief notes on this project have appeared elsewhere:
 * Introducing rocker on the [rOpenSci blog](http://ropensci.org/blog/2014/10/23/introducing-rocker/) and [Dirk's blog](http://dirk.eddelbuettel.com/blog/2014/10/23#introducing_rocker)
 * Carl's blog has a [set of posts on docker](http://www.carlboettiger.info/tags.html#docker ) that lead up to the creation of this project 
 * Dirk's slides from his [Docker Chicago Meetup
-Lightning Talk](http://dirk.eddelbuettel.com/papers/r_and_docker_sep2014.pdf)
+Lightning Talk](http://dirk.eddelbuettel.com/papers/r_and_docker_sep2014.pdf) and his [useR! 2015 tutorial](http://dirk.eddelbuettel.com/papers/useR2015_docker.pdf).
 
 A detailed manuscript by Carl titled 'An introduction to Docker for reproducible research, with examples from the R environment' is available on [arXiv](http://arxiv.org/abs/1410.0846).
 
@@ -54,8 +54,8 @@ Docker images are automatically built on the [Docker Hub](https://hub.docker.com
 
 ## Build chain
 
-1. Regular commits are made to the sandbox branch on [rocker].  _Please make pull requests against the **sandbox** branch of [rocker]_.
-2. Periodically, sandbox is merged into master branch on [rocker].  This automatically triggers a build of [rocker/r-base] image on the Docker Hub.  
+1. We used to make regular commits to the sandbox branch on [rocker].  These days, making pull requests against the **master** branch of [rocker] should be fine as the code is fairly mature.
+2. Commits and merges automatically triggers a build of [rocker/r-base] image on the Docker Hub.  
 3. Other images on rocker ([rocker/r-devel] and [rocker/rstudio]) are marked as inactive on Docker Hub's automated build.  This prevents them from starting to build immediately when master is merged, since they depend on r-base and would otherwise build before the latest r-base has finished building.  Instead:
 4. [rocker/rstudio] and [rocker/r-devel] use the Docker Hub's "Repository Links" feature.  This automatically triggers a build when [rocker/r-base] build is finished.  
 5. Other rocker images on the Docker Hub trigger builds using "Repository Links" of their dependencies. (e.g. [rocker/hadleyverse] will begin building when [rocker/rstudio] is finished)
