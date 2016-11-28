@@ -47,11 +47,10 @@ Anyone running our containers as a non-root user can link a directory, including
 If the host machine user has a UID other than 1000 (or 0, for root), the user should specify their UID when running docker, e.g.
 
 ```
-docker run -d -P -v $(pwd):/home/$USER/foo \
--e USER=$USER  -e USERID=$UID rocker/rstudio
+docker run -d -P -v $(pwd):/home/$USER/foo -e USERID=$UID rocker/rstudio
 ```
 
-to avoid changing the permissions in the linked volume on the host.  This is designed for `rstudio`-based logins and runs only when the container is executed without a default command.  
+to avoid changing the permissions in the linked volume on the host.  This is designed for `rstudio`-based logins and runs only when the container is executed without a default command.  (Note, optionally a custom user name can be given with the environmental variable argument `e USER=someuser`, instead of the default `rstudio` user, but this is purely an aesthetic change.  For matching permissions, merely ensure the UID is consistent.  
 
 #### Interactive containers ####
 
