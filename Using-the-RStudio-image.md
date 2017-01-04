@@ -113,6 +113,12 @@ The `apt-get install` line is a Debian command, and if you want to install libra
 
 ## Troubleshooting
 
+### Known Issues
+
+The rstudio-based images will not on Centos-based systems that have installed docker from the default Centos repository.  To work around this, add the option `-v /run` to your `docker run` command, or install Docker using the official version from <http://get.docker.com>.  See [Issue #202](https://github.com/rocker-org/rocker/issues/202) for more information. 
+
+### Suggestions
+
 Using docker via `boot2docker` can be a slightly less smooth experience than using docker on Linux. General strategies for making it work include:
 * Deleting the `.boot2docker`, `.VirtualBox` and `VirtualBox VMs` folders (take care to preserve your other VM images unrelated to `boot2docker`, if any). They will be replaced with new copies when you next run `boot2docker`. 
 * Downgrading your version of [Oracle VirtualBox](https://www.virtualbox.org/wiki/Download_Old_Builds_4_3) to an earlier version. We've had success with VirtualBox 4.3.12 with `boot2docker` 1.3.0 on Windows 7. 
