@@ -1,7 +1,8 @@
-# Overview of provided images
+## Overview of provided images
 
 Images are built based on the latest [Debian](http://www.debian.org) distribution with completely updated packages for security and performance. We will generally use the rolling Debian *testing* release. Images providing additional packages will often install packages directly from CRAN sources, rather than relying on prepackaged binaries.  This means that most images should always contain the latest versions of the packages that are available on CRAN. Certain use-cases may provide packages not (yet) available on CRAN.  
-## Base Docker Containers ##
+
+### Base Docker Containers ##
 
 
 image            | description                               | size   | metrics | build status 
@@ -12,7 +13,7 @@ image            | description                               | size   | metrics 
 [r-ver](https://hub.docker.com/r/rocker/r-ver)            |  Specify R version in docker tag. Builds on `debian:stable`  | [![](https://images.microbadger.com/badges/image/rocker/r-ver.svg)](https://microbadger.com/images/rocker/r-ver) | [![](https://img.shields.io/docker/pulls/rocker/r-ver.svg)](https://hub.docker.com/r/rocker/r-ver) |  [![](https://img.shields.io/docker/automated/rocker/r-ver.svg)](https://hub.docker.com/r/rocker/r-ver/builds)
 
 
-## Use cases
+### Use cases
 
 The rocker project also hosts Docker images illustrating particular use cases. More information
 about these can be found in their respective respositories on [rocker-org](https://github.com/rocker-org)
@@ -29,7 +30,7 @@ image            | description                               | size   | metrics 
 
 ### Versioned stack (builds on r-ver)
 
-These images build on `rocker/r-ver`.  Each of these include tags to specify the desired version of R, from `3.1.0`- `3.4.0`, `:latest` and `:devel`.  See [rocker-versioned](https://github.com/rocker-org/rocker-versioned) repo for details.
+These images build on `rocker/r-ver`.  Each of these include tags to specify the desired version of R, from `3.1.0`- `3.4.1`, `:latest` and `:devel`.  See [rocker-versioned](https://github.com/rocker-org/rocker-versioned) repo for details.
 
 image            | description                               | size   | metrics | build status 
 ---------------- | ----------------------------------------- | ------ | ------- | --------------
@@ -41,20 +42,6 @@ image            | description                               | size   | metrics 
 Anyone interested in proposing or collaborating on additional use cases should read our [guide to contributing](https://github.com/rocker-org/rocker/wiki/How-to-contribute) and [get in touch](http://github.com/rocker-org/rocker/issues)
 
 
-
-### Installing binaries
-
-Certain additional packages cannot be installed using `install.packages` due to existing dependencies.  We recommend using the pre-packages distribution binaries in this case.  
-
-- The Debian-based `hadleyverse` also provides the [debian-r.debian.net]() repository for installing R binaries. This includes more and more recent binaries for CRAN packages than are available in standard Debian repositories, but is not completely comprehensive.  
-
-## Community Images
-
-These images are maintained outside of *rocker-org*:
-
-- `r-java` ([GitHub](https://github.com/cardcorp/card-rocker/tree/master/r-java), [DockerHub](https://registry.hub.docker.com/u/cardcorp/r-java)) Extends `r-base` by Java 8 and `rJava`.
-- `r-pandoc` ([GitHub](https://github.com/cardcorp/card-rocker/tree/master/r-pandoc), [DockerHub](https://registry.hub.docker.com/u/cardcorp/r-pandoc)) Extends `r-base` by `pandoc` 1.3.1 from the RStudio-compiled binaries and the `knitr` and `pander` R packages.
-- `r-ssh` ([GitHub](https://github.com/cardcorp/card-rocker/tree/master/r-ssh), [DockerHub](https://registry.hub.docker.com/u/cardcorp/r-ssh)) Extends `r-base` by an SSH client and the ability to mount SSH keys from the host with the right permissions.
 
 
 # Best practices in Dockerfile construction
