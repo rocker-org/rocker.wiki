@@ -46,5 +46,5 @@ Anyone interested in proposing or collaborating on additional use cases should r
 
 # Best practices in Dockerfile construction
 
-- We largely conform to [Docker's recommendations](https://docs.docker.com/articles/dockerfile_best-practices/) in writing Dockerfiles, which is a good place to start.  
+- We largely conform to [Docker's recommendations](https://docs.docker.com/engine/userguide/eng-image/dockerfile_best-practices/) in writing Dockerfiles, which is a good place to start.  
 - Details TBD
