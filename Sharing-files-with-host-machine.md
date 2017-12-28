@@ -74,7 +74,7 @@ docker run --rm -it -v $(pwd):/home/$USER/foo \
 and then in the bash shell run:
 
 ```
-userconf.sh
+bash /etc/cont-init.d/userconf
 su $USER
 R
 ```
