@@ -132,5 +132,5 @@ Using docker via `boot2docker` can be a slightly less smooth experience than usi
   * Add new rule to map whatever port you need from host to guest
   * Click OK, OK
   * Restart the docker instance if necessary (in case the running instance is not picking up the new config)
-* To access shared directories outside C:\Users (or on non-C drives), see: http://support.divio.com/local-development/docker/how-to-use-a-directory-outside-cusers-with-docker-toolbox-on-windowsdocker-for-windows
+
 
