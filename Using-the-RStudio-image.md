@@ -40,7 +40,7 @@ That will take a while to download the image the first time you run it.  Linux u
 2) Once the download is finished RStudio-Server will launch invisibly.  To connect to it, open a browser and enter in the ip address noted above followed by `:8787`, e.g. http://192.168.59.103:8787, and you should be greeted by the RStudio welcome screen.  Log in using:
 
 - username: rstudio 
-- password: <password>
+- password: `<password>`
 
 and you should be able to work with RStudio in your browser in much the same way as you would on your desktop.
 
