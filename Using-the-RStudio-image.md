@@ -124,5 +124,13 @@ Using docker via `boot2docker` can be a slightly less smooth experience than usi
 * Downgrading your version of [Oracle VirtualBox](https://www.virtualbox.org/wiki/Download_Old_Builds_4_3) to an earlier version. We've had success with VirtualBox 4.3.12 with `boot2docker` 1.3.0 on Windows 7. 
 * If `boot2docker` is running ok but you get a connection error when trying to access RStudio in your browser, try quitting `boot2docker`, opening a regular terminal window and running `boot2docker ssh -L 8787:localhost:8787` to force a port open, then run `sudo docker run -d -p 8787:8787 rocker/rstudio` and then point your browser to `http://localhost:8787`
 * If none of that helps, [ask a question](https://github.com/rocker-org/rocker/issues) to the maintainers of this repository or on [StackOverflow](http://stackoverflow.com/questions/tagged/boot2docker)
+* To access the instance on <host_machine_ip>:8787 rather than <virtual_machine_ip>:8787 (forwarding host traffic to guest), do the following: (refer to https://github.com/docker/for-win/issues/204 for more info)
+  * Go to VirtualBox -> Your BOX -> Settings -> Network ->
+  * Choose NAT
+  * Open Advanced
+  * Click Port Forwarding
+  * Add new rule to map whatever port you need from host to guest
+  * Click OK, OK
+  * Restart the docker instance if necessary (in case the running instance is not picking up the new config)
 
 
