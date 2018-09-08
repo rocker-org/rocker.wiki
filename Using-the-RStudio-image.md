@@ -32,7 +32,7 @@ which should return an ip address. Keep this window open or make a note of the i
 1) From the docker window, run:
 
 ```bash
-sudo docker run -d -p 8787:8787 rocker/rstudio
+sudo docker run -d -p 8787:8787 -e PASSWORD=<password> --name rstudio rocker/rstudio # replace <password> with a password of your choice
 ```
 
 That will take a while to download the image the first time you run it.  Linux users might want to add their user to the `docker` group to avoid having to use `sudo`.  To do so, just run `sudo usermod -a -G docker <username>`. You may need to login again to refresh your group membership. (Mac and Windows users do not need to use `sudo`.)
@@ -40,7 +40,7 @@ That will take a while to download the image the first time you run it.  Linux u
 2) Once the download is finished RStudio-Server will launch invisibly.  To connect to it, open a browser and enter in the ip address noted above followed by `:8787`, e.g. http://192.168.59.103:8787, and you should be greeted by the RStudio welcome screen.  Log in using:
 
 - username: rstudio 
-- password: rstudio
+- password: <password>
 
 and you should be able to work with RStudio in your browser in much the same way as you would on your desktop.
 
