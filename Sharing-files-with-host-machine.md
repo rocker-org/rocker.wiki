@@ -32,6 +32,10 @@ or
 docker run -d -p 8787:8787 -v /$(pwd):/home/rstudio/foobar rocker/rstudio
 ```
 
+### To access shared directories outside C:\Users (or on non-C drives)
+* Follow the instructions at http://support.divio.com/local-development/docker/how-to-use-a-directory-outside-cusers-with-docker-toolbox-on-windowsdocker-for-windows to mount the host folder to the "default" machine
+* Once that is done correctly, the folder can be mounted to the container via -v `/home/docker/projects:/home/rstudio/projects`
+
 ## Linux ##
 
 As docker runs natively on Linux, you can always link any volume to the container with the `-v` or `--volume` flag, as described in the [docker documentation](http://docs.docker.com).  Note that this overwrites anything on the container that already exists in the target location, and will create the necessary directories if they do not already exist.  We recommend running as a non-root user and linking to a subdirectory in the that user's home directory as shown below. 
