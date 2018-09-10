@@ -111,6 +111,9 @@ The `apt-get install` line is a Debian command, and if you want to install libra
 
 **Note:** If you get an error such as "E: The value 'testing' is invalid for APT::Default-Release as such a release is not available in the sources", you should run `apt-get update`. In general with docker images you are expected to run `apt-get update` before installing.
 
+### Adding super users
+rstudio (or any other specific user(s)) can be added to the sudoers file (using `visudo`) and given rights to run `apt-get`. This will make it possible to install system packages via the terminal in RStudio. These users can have root access depending on how permissive the sudoers settings are, so this approach should be used with caution.
+
 ## Troubleshooting
 
 ### Known Issues
