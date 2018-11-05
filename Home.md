@@ -28,6 +28,9 @@ image            | description                               | size   | metrics 
 [shiny](https://hub.docker.com/r/rocker/shiny)        |  shiny-server on r-base               | [![](https://images.microbadger.com/badges/image/rocker/shiny.svg)](https://microbadger.com/images/rocker/shiny) | [![](https://img.shields.io/docker/pulls/rocker/shiny.svg)](https://hub.docker.com/r/rocker/shiny) |  [![](https://img.shields.io/docker/automated/rocker/shiny.svg)](https://hub.docker.com/r/rocker/shiny/builds) 
 [r-apt](https://hub.docker.com/r/rocker/r-apt)        |   (R plus CRAN + marutter repo information)     | [![](https://images.microbadger.com/badges/image/rocker/r-apt.svg)](https://microbadger.com/images/rocker/r-apt) | [![](https://img.shields.io/docker/pulls/rocker/r-apt.svg)](https://hub.docker.com/r/rocker/r-apt) |  [![](https://img.shields.io/docker/automated/rocker/r-apt.svg)](https://hub.docker.com/r/rocker/r-apt/builds) 
 
+If you are looking for binaries such as `r-cran-*`, you can use above stack and if you are OK with using the PPA's used in `r-apt`, you can get more binaries than for instance, `r-base` image.
+
+_****_
 ### Versioned stack (builds on r-ver)
 
 These images build on `rocker/r-ver`.  Each of these include tags to specify the desired version of R, from `3.1.0`- `3.4.1`, `:latest` and `:devel`.  See [rocker-versioned](https://github.com/rocker-org/rocker-versioned) repo for details.
