@@ -118,7 +118,7 @@ rstudio (or any other specific user(s)) can be added to the sudoers file (using 
 
 ### Known Issues
 
-The rstudio-based images will not on Centos-based systems that have installed docker from the default Centos repository.  To work around this, add the option `-v /run` to your `docker run` command, or install Docker using the official version from <http://get.docker.com>.  See [Issue #202](https://github.com/rocker-org/rocker/issues/202) for more information. 
+With The Red Hat family derivatives, mainly CentOS and Fedora,  the rstudio-based images may be unusable.  To work around this, add the option `-v /run` to your `docker run` command, or install Docker using the official version from <http://get.docker.com>.  See [Issue #202](https://github.com/rocker-org/rocker/issues/202) for more information. 
 
 ### Suggestions
 
