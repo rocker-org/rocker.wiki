@@ -118,7 +118,16 @@ rstudio (or any other specific user(s)) can be added to the sudoers file (using 
 
 ### Known Issues
 
-With The Red Hat family derivatives, mainly CentOS and Fedora,  the rstudio-based images may be unusable.  To work around this, add the option `-v /run` to your `docker run` command, or install Docker using the official version from <http://get.docker.com>.  See [Issue #202](https://github.com/rocker-org/rocker/issues/202) for more information. 
+With The Red Hat family derivatives, mainly CentOS and Fedora,  the rstudio-based images may be unusable.
+This [issue](https://github.com/rocker-org/rocker/issues/202) will prevent you from connecting to RStudio via your browser on the URL `http://localhost:8787`. When debugging with the `curl` command, you will notice that access is forbidden.
+```
+# curl localhost:8787
+curl: (7) Failed to connect to localhost port 8787: Connection refused
+```
+Container log will print this issue: `s6-supervise (child): fatal: unable to exec run: Permission denied`
+`s6-supervise rstudio: warning: unable to spawn ./run - waiting 10 seconds`
+
+ To work around this, add the option `-v /run` to your `docker run` command, or install Docker using the official version from <http://get.docker.com>.  See [Issue #202](https://github.com/rocker-org/rocker/issues/202) for more information. 
 
 ### Suggestions
 
