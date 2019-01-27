@@ -127,7 +127,12 @@ curl: (7) Failed to connect to localhost port 8787: Connection refused
 Container log will print this output: `s6-supervise (child): fatal: unable to exec run: Permission denied`
 `s6-supervise rstudio: warning: unable to spawn ./run - waiting 10 seconds`
 
- To work around this, add the option `-v /run` to your `docker run` command, or install Docker using the official version from <http://get.docker.com>.  See [Issue #202](https://github.com/rocker-org/rocker/issues/202) for more information. 
+Until this issue is fix, a workable and clean solution is to start your container and log into. Then, from inside it, start and stop `rstudio-server`. 
+```
+# docker run -it -p 8787:8787 <RStudio image> /bin/bash
+root@XXXYYY:/# rstudio-server start
+root@XXXYYY:/# rstudio-server stop
+```
 
 ### Suggestions
 
