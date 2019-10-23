@@ -64,7 +64,7 @@ Docker images are automatically built on the [Docker Hub](https://hub.docker.com
 
 1. [rocker/r-base] (and hence the rest of the rocker images, in sequence) will also build automatically whenever [debian:testing] is updated (which is every few days, [as determined by Debian security updates](https://github.com/tianon/docker-brew-debian/issues/10)). 
 2. Other repositories such as [rocker/hadleyverse] will also a trigger image builds when the master branch is updated.
-3. Repositories that support multiple versions, like [rocker/r-versioned] or [rocker/ropensci] and [rocker/ropensci]:dev are all built simultaneously. 
+3. Repositories that support multiple versions, like [rocker/r-ver] or [rocker/ropensci] and [rocker/ropensci]:dev are all built simultaneously. 
 
 ## Notes
 
@@ -78,5 +78,5 @@ Docker images are automatically built on the [Docker Hub](https://hub.docker.com
 [rocker/hadleyverse]: https://registry.hub.docker.com/u/rocker/hadleyverse
 [rocker/ropensci]: https://registry.hub.docker.com/u/rocker/ropensci
 [rocker/r-devel-san]: https://registry.hub.docker.com/u/rocker/r-devel-san
-[rocker/r-versioned]: https://registry.hub.docker.com/u/rocker/r-versioned
+[rocker/r-ver]: https://hub.docker.com/r/rocker/r-ver
 [debian:testing]: https://registry.hub.docker.com/_/debian/
