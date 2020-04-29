@@ -1,6 +1,6 @@
 ## Getting started ##
 
-Here we outline how to use the rstudio image,  which enables you to use [RStudio](http://www.rstudio.com/products/RStudio/) in your browser via `docker`. These instructions also apply to using RStudio via the hadleyverse and ropensci images, just replace `rocker/rstudio` with `rocker/hadleyverse` or `rocker/ropensci ` in the examples below.
+Here we outline how to use the rstudio image,  which enables you to use [RStudio](http://www.rstudio.com/products/RStudio/) in your browser via `docker`. These instructions also apply to using RStudio via the tidyverse and ropensci images, just replace `rocker/rstudio` with `rocker/tidyverse` or `rocker/ropensci ` in the examples below.
 
 Install the most current version of `docker` software [as indicated for your platform](https://docs.docker.com/installation).  Mac or Windows users will need to download and install [The Docker Toolbox](https://www.docker.com/docker-toolbox), which creates a small virtual machine. These users will have to launch a terminal first (eg. from a desktop shortcut) and then enter `docker` commands in shown in the resulting window.  Linux users (on either local or remote/cloud platforms) can simply enter these commands into a terminal once `docker` is installed.  
 
