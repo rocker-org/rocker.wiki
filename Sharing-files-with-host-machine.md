@@ -12,29 +12,9 @@ _Still need to test if this requires any special handling of permissions_.
 
 ## Windows ##
 
-boot2docker provides two current workarounds for sharing directories on Windows, though more native sharing might follow.  The official instructions are [here](https://github.com/boot2docker/boot2docker#folder-sharing) but are more complicated than our preferred method of using the `-v` flag, which you can do like so:
-
-```bash
-docker run -d -p 8787:8787 -v /c/Users/foobar:/home/rstudio/foobar rocker/rstudio
-```
-
-In this case, `/c/Users/foobar` corresponds to an existing folder on your computer at `C:/Users/foobar`, and `foobar` can be anything. You can now connect to RStudio at http://192.168.59.103:8787 and log in with rstudio/rstusio. With this `-v` method you can read and write files both ways between Windows and RStudio.
-
-The above approach may not always work, as described in [this bug report](https://github.com/boot2docker/boot2docker/issues/846). The workaround is to either use a double slash or $(pwd):
-
-```bash
-docker run -d -p 8787:8787 -v //c/Users/foobar:/home/rstudio/foobar rocker/rstudio
-```
-
-or
-
-```bash
-docker run -d -p 8787:8787 -v /$(pwd):/home/rstudio/foobar rocker/rstudio
-```
-
-### To access shared directories outside C:\Users (or on non-C drives)
-* Follow the instructions at http://support.divio.com/local-development/docker/how-to-use-a-directory-outside-cusers-with-docker-toolbox-on-windowsdocker-for-windows to mount the host folder to the "default" machine
-* Once that is done correctly, the folder can be mounted to the container via -v `/home/docker/projects:/home/rstudio/projects`
+For better performance, it is recommended to set up a Linux distribution on WSL2 and save your files in the Linux file system.  
+See the best practices of Docker Desktop WSL2 backend for details.
+[[https://docs.docker.com/docker-for-windows/wsl/#best-practices]]
 
 ## Linux ##
 
