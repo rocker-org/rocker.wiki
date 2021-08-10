@@ -1,43 +1,22 @@
 ## Getting started ##
 
-Here we outline how to use the rstudio image,  which enables you to use [RStudio](http://www.rstudio.com/products/RStudio/) in your browser via `docker`. These instructions also apply to using RStudio via the tidyverse and ropensci images, just replace `rocker/rstudio` with `rocker/tidyverse` or `rocker/ropensci ` in the examples below.
+Here we outline how to use the rstudio image,  which enables you to use [RStudio](http://www.rstudio.com/products/RStudio/) in your browser via `docker`. These instructions also apply to using RStudio via the tidyverse images, just replace `rocker/rstudio` with `rocker/tidyverse` in the examples below.
 
-Install the most current version of `docker` software [as indicated for your platform](https://docs.docker.com/installation).  Mac or Windows users will need to download and install [The Docker Toolbox](https://www.docker.com/docker-toolbox), which creates a small virtual machine. These users will have to launch a terminal first (eg. from a desktop shortcut) and then enter `docker` commands in shown in the resulting window.  Linux users (on either local or remote/cloud platforms) can simply enter these commands into a terminal once `docker` is installed.  
+Install the most current version of `docker` software [as indicated for your platform](https://docs.docker.com/installation).
 
 _Note: RStudio requires docker version `>= 1.2`_  Some Linux repositories may have only older versions available, to ensure you get the latest version run `curl -sSL https://get.docker.com/ubuntu/ | sudo sh`. Fresh installs of the Docker Toolkit on Mac/Windows following the instructions above should be fine.  
-
-Before we begin, Mac/Windows users should first take note of the ip address assigned by `docker-machine`, the VM manager in the Docker Toolkit.  To find this address, open a regular terminal window and run the command:
-
-```bash
-docker-machine ls
-```
-
-which will show the VMs currently running on your machine, perhaps looking something like:
-
-```bash
-NAME      ACTIVE   DRIVER       STATE     URL                         SWARM   ERRORS
-default   -        virtualbox   Running   tcp://192.168.99.100:2376 
-```
-
-then do
-
-```bash
-docker-machine ip default
-```
-
-which should return an ip address. Keep this window open or make a note of the ip address because we'll need it later. Linux users can just use `http://localhost` or the IP address of their remote server.  
 
 ## Running RStudio Server ##
 
 1) From the docker window, run:
 
-```bash
-sudo docker run -d -p 8787:8787 -e PASSWORD=<password> --name rstudio rocker/rstudio # replace <password> with a password of your choice
+```shell
+$ sudo docker run -d -p 8787:8787 -e PASSWORD=<password> --name rstudio rocker/rstudio # replace <password> with a password of your choice
 ```
 
 That will take a while to download the image the first time you run it.  Linux users might want to add their user to the `docker` group to avoid having to use `sudo`.  To do so, just run `sudo usermod -a -G docker <username>`. You may need to login again to refresh your group membership. (Mac and Windows users do not need to use `sudo`.)
 
-2) Once the download is finished RStudio-Server will launch invisibly.  To connect to it, open a browser and enter in the ip address noted above followed by `:8787`, e.g. http://192.168.59.103:8787, and you should be greeted by the RStudio welcome screen.  Log in using:
+2) Once the download is finished RStudio-Server will launch invisibly.  To connect to it, open a browser and enter in the ip address noted above followed by `:8787`, e.g. http://localhost:8787, and you should be greeted by the RStudio welcome screen.  Log in using:
 
 - username: rstudio 
 - password: `<password>`
@@ -52,31 +31,35 @@ To share files and folders between your `docker` image and your host OS you can 
 
 - To customize the username and password: (important for publicly hosted/cloud instances)
 
-```bash
-docker run -d -p 8787:8787 -e USER=<username> -e PASSWORD=<password> rocker/rstudio
+```shell
+$ docker run -d -p 8787:8787 -e USER=<username> -e PASSWORD=<password> rocker/rstudio
 ```
 
 - Launch an R terminal session instead of using RStudio.  While not strictly necessary, we recommend always running interactive sessions with `--user rstudio` to avoid working as root.  This is primarily a concern if you are linking local volumes (see below).
 
-```bash
-docker run --rm -it --user rstudio rocker/rstudio /usr/local/bin/R
+```shell
+$ docker run --rm -it --user rstudio rocker/rstudio R
 ```
 
 - You can also launch a plain bash session
 
-```bash
-docker run --rm -it --user rstudio rocker/rstudio /bin/bash
+```shell
+$ docker run --rm -it --user rstudio rocker/rstudio bash
 ```
 
 ## Enable root 
 
 By default, the RStudio user does not have access to root, such that users cannot install binary libraries with `apt-get` without first entering the container (see `docker exec` as described below). To enable root from within RStudio, launch the container with the flag `-e ROOT=TRUE`, e.g.
 
-    docker run -d -p 8787:8787 -e ROOT=TRUE rocker/rstudio
+```shell
+$ docker run -d -p 8787:8787 -e ROOT=TRUE rocker/rstudio
+```
 
 You can now open a shell from RStudio (see the "Tools" menu), or directly from the R console using `system()`, e.g.
 
-    system("sudo apt-get install -y libgsl0-dev")
+```R
+> system("sudo apt-get install -y libgsl0-dev")
+```
 
 (Note that the `system()` commands are non-interactive, hence the `-y` flag to accept the install.)
 
@@ -84,14 +67,14 @@ You can now open a shell from RStudio (see the "Tools" menu), or directly from t
 
 Once your RStudio-server instance is up and running on a publicly accessible web server, you may want to allow other users (such as collaborators or students) to access the same instance as well.  The default configuration declares only a single user. Assuming that your container is already up and running with Docker version `>= 1.3`, you can use the following command to log into the running container:
 
-```
-docker exec -it <container-id> bash
+```shell
+$ docker exec -it <container-id> bash
 ```
 
 where `<container-id>` is the container name or id assigned to your running RStudio instance (see `docker ps`).  We can now do the usual linux root administration steps to add new users and passwords, e.g. run:
 
-```
-adduser <username>
+```shell
+$ adduser <username>
 ```
 
 to interactively create each new user and password (adding user contact details in the prompt is optional).  You can then exit the prompt (type `exit`); your RStudio container is still running and now has the new users added.  
@@ -102,11 +85,12 @@ to interactively create each new user and password (adding user contact details 
 
 Many R packages have dependencies external to R, for example `GSL`, `GDAL`, `JAGS` and so on. To install these on a running rocker container you need to go to the docker command line and type the following:
 
+```shell
+$ docker ps # or docker image ls, find the ID of the running container you want to add a package to
+$ docker exec -it <container-id> bash # a docker command to start a bash shell in your container
+$ apt-get install libgsl0-dev # install the package, in this case GSL
 ```
-docker ps # find the ID of the running container you want to add a package to
-docker exec -it <container-id> bash # a docker command to start a bash shell in your container
-apt-get install libgsl0-dev # install the package, in this case GSL
-```
+
 The `apt-get install` line is a Debian command, and if you want to install library `foo`, the thing to install usually takes the form `libfoo-dev`.
 
 **Note:** If you get an error such as "E: The value 'testing' is invalid for APT::Default-Release as such a release is not available in the sources", you should run `apt-get update`. In general with docker images you are expected to run `apt-get update` before installing.
@@ -120,15 +104,18 @@ rstudio (or any other specific user(s)) can be added to the sudoers file (using 
 
 With The Red Hat family derivatives, mainly CentOS and Fedora,  the rstudio-based images may be unusable.
 This [issue](https://github.com/rocker-org/rocker/issues/202) will prevent you from connecting to RStudio via your browser on the URL `http://localhost:8787`. When debugging with the `curl` command, you will notice that access is forbidden.
-```
+
+```shell
 # curl localhost:8787
 curl: (7) Failed to connect to localhost port 8787: Connection refused
 ```
+
 Container log will print this output: `s6-supervise (child): fatal: unable to exec run: Permission denied`
 `s6-supervise rstudio: warning: unable to spawn ./run - waiting 10 seconds`
 
 Until this issue is fix, a workable and clean solution is to start your container and log into. Then, from inside it, start `rstudio-server`. 
-```
+
+```shell
 # docker run -it -p 8787:8787 <RStudio image> /bin/bash
 root@XXXYYY:/# rstudio-server start
 ```
