@@ -52,7 +52,7 @@ $ docker run --rm -it --user rstudio rocker/rstudio bash
 By default, the RStudio user does not have access to root, such that users cannot install binary libraries with `apt-get` without first entering the container (see `docker exec` as described below). To enable root from within RStudio, launch the container with the flag `-e ROOT=TRUE`, e.g.
 
 ```shell
-$ docker run -d -p 8787:8787 -e ROOT=TRUE rocker/rstudio
+$ docker run -d -p 8787:8787 -e PASSWORD=<password> -e ROOT=TRUE rocker/rstudio
 ```
 
 You can now open a shell from RStudio (see the "Tools" menu), or directly from the R console using `system()`, e.g.
