@@ -4,7 +4,7 @@ Further discussion of this can be found in rocker [issue #122](https://github.co
 
 Or, if your goal is just to display plots of R, it may be easiest to use [the `httpgd` package](https://github.com/nx10/httpgd), which was released in 2020.  
 All you need is the `-p` option when `docker run` and install the `httpgd` package.
-Please check [[https://github.com/nx10/httpgd/issues/66]] for the use of the `httpgd` package in docker containers.
+Please check [the `httpgd`'s vignette](https://nx10.github.io/httpgd/articles/b03_docker.html) for the use of the `httpgd` package in docker containers.
 
 # X11
 
