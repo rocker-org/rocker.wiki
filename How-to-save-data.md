@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 Docker containers are temporary instances that are usually isolated from the rest of the computing environment.  While this makes containers very portable, it also leads to the [common question of "How do I save my data?"](https://github.com/rocker-org/rocker/issues/123).  Here we present several strategies so you can choose what works best for you. 
 
 ## Using `docker commit`
