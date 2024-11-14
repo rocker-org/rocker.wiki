@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 Great to have you here. Here are a few ways you can help make this project better! Please let us know if anything feels wrong or incomplete.
 
 ## Team members
