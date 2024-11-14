@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 ## Getting started ##
 
 Here we outline how to use the rstudio image,  which enables you to use [RStudio](http://www.rstudio.com/products/RStudio/) in your browser via `docker`. These instructions also apply to using RStudio via the tidyverse images, just replace `rocker/rstudio` with `rocker/tidyverse` in the examples below.
