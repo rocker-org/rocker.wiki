@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 By default, docker cannot display GUI windows, such as the native R plot window.  This can be addressed by linking the graphics device of the host machine.  At this time, this is most straight-forward by linking the X11 graphics system on a linux machine.  We are not familiar with nor have tested any workarounds for other operating systems using boot2docker.
 
 Further discussion of this can be found in rocker [issue #122](https://github.com/rocker-org/rocker/issues/122)
