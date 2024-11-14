@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 ## Overview of provided images
 
 Images are built based on the latest [Debian](http://www.debian.org) distribution with completely updated packages for security and performance. We will generally use the rolling Debian *testing* release. Images providing additional packages will often install packages directly from CRAN sources, rather than relying on prepackaged binaries.  This means that most images should always contain the latest versions of the packages that are available on CRAN. Certain use-cases may provide packages not (yet) available on CRAN.  
