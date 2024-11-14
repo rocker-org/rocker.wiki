@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 _By default, all rocker images run as the root user._
 
 Justification: This makes them easy to use as base images for other Dockerfiles. Most (all official?) base images leave the default user as root. Someone who uses `FROM r-base` doesn't need to switch back and forth to the root user with a USER root (switching back and forth adds extra layers and is against the current [best practices](https://docs.docker.com/articles/dockerfile_best-practices/) advised by Docker, as is using `sudo` in Dockerfiles). This is also the most sensible default for running the RStudio images (see below).
