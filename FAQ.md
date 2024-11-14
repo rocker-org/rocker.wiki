@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 ## I see RStudio using `http` instead of `https`. Is my password being transferred in plain text?
 
 Nope.  RStudio encrypts your credentials ([using a JavaScript RSA implementation](https://support.rstudio.com/hc/communities/public/questions/200665763-Rstudio-server-https-login?locale=en-us)) It is possible to run RStudio server behind a proxy or over ssh tunnel instead (e.g. with all other ports behind a firewall) for additional security; see the RStudio documentation.
