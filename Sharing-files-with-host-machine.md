@@ -1,3 +1,6 @@
+> [!WARNING]
+> The content of this wiki may be outdated. Please check [the Rocker Project website](https://rocker-project.org/) for the most up-to-date information.
+
 This page gives instructions for sharing files/volumes/directories/folders between the docker container and the host machine.
 
 ## Mac ##
